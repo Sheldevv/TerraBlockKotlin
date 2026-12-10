@@ -19,6 +19,15 @@ VERSION    := 0.4.1
 CONFIG_DIR        := native-image-config
 SERVER_CONFIG_DIR := native-image-config-server
 
+# Windows: Launch4j wraps the client fat jar in a single .exe.
+# `launch4jc` is the command line tool that ships with Launch4j. The Linux
+# download is a shell script with Windows line endings, so the recipe runs
+# launch4j.jar with java when it finds a script instead of a binary.
+LAUNCH4J     ?= launch4jc
+WINDOWS_EXE  := dist/$(APP).exe
+WINDOWS_CFG  := build/launch4j.xml
+LAUNCH4J_TPL := packaging/launch4j.xml.in
+
 # javaCPP builds the structs Raylib returns by value (Texture, Vector2, ...) with
 # Unsafe.allocateInstance, which a native image refuses for unregistered types, so
 # every sprite load throws and the client silently falls back to drawn shapes.
@@ -36,7 +45,7 @@ DEBUG_FLAGS         := --no-fallback -O0 -H:ConfigurationFileDirectories=$(CONFI
                        -H:IncludeResources=assets/.*
 SERVER_NATIVE_FLAGS := --no-fallback -O1
 
-.PHONY: help install install-client install-server run run-server jar \
+.PHONY: help install install-client install-server run run-server jar windows \
         agent-config agent-config-server prepare release server-release \
         tiny-release small-release debug report clean
 
@@ -47,6 +56,7 @@ help:
 	@echo "  run                  Run the client with Gradle"
 	@echo "  run-server           Run the server with Gradle"
 	@echo "  jar                  Build both single-file jars"
+	@echo "  windows              Wrap the client jar in dist/TerraBlock.exe (Launch4j)"
 	@echo "  install              Build both application distributions"
 	@echo "  agent-config         Generate Native Image config for the client"
 	@echo "  agent-config-server  Generate Native Image config for the server"
@@ -75,6 +85,26 @@ jar:
 	@./gradlew :client:fatJar :server:fatJar
 	@echo "client: $(CURDIR)/client/build/libs/$(APP)-client-$(VERSION).jar"
 	@echo "server: $(CURDIR)/server/build/libs/$(APP)-server-$(VERSION).jar"
+
+# Windows executable: the client jar is wrapped, so the exe carries the whole game
+# and only needs a Java 17 runtime on the machine.
+windows: jar
+	@command -v $(LAUNCH4J) >/dev/null || { echo "Launch4j is required ($(LAUNCH4J) not on PATH)."; exit 1; }
+	@test -f packaging/TerraBlock.ico || { echo "packaging/TerraBlock.ico is missing."; exit 1; }
+	@mkdir -p dist build
+	@sed -e 's|@JAR@|$(CURDIR)/client/build/libs/$(APP)-client-$(VERSION).jar|g' \
+	     -e 's|@OUT@|$(CURDIR)/$(WINDOWS_EXE)|g' \
+	     -e 's|@ICON@|$(CURDIR)/packaging/TerraBlock.ico|g' \
+	     -e 's|@VERSION@|$(VERSION)|g' $(LAUNCH4J_TPL) > $(WINDOWS_CFG)
+	@set -e; L4J=$$(command -v $(LAUNCH4J)); \
+	if head -c 2 "$$L4J" 2>/dev/null | grep -q '#!'; then \
+	  REAL=$$(readlink -f "$$L4J"); JAR=$$(dirname "$$REAL")/launch4j.jar; \
+	  test -f "$$JAR" || { echo "launch4j.jar not found next to $$REAL"; exit 1; }; \
+	  java -Djava.awt.headless=true -jar "$$JAR" $(WINDOWS_CFG); \
+	else \
+	  "$$L4J" $(WINDOWS_CFG); \
+	fi
+	@echo "built $(WINDOWS_EXE)"
 
 prepare: install-client
 	@mkdir -p $(NATIVE_DIR)

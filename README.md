@@ -64,6 +64,7 @@ Both jars are self-contained: `java -jar <jar>` works with nothing else on the m
 | --- | --- |
 | `make run` / `make run-server` | run the client / the headless server |
 | `make jar` | both single-file jars |
+| `make windows` | `dist/TerraBlock.exe` — the client jar wrapped for Windows (needs Launch4j) |
 | `make install` | both `installDist` trees |
 | `make agent-config` | GraalVM metadata for the **client** (opens the game window; close it when it starts) |
 | `make agent-config-server` | same for the server, non-interactive — it feeds `stop` to itself |

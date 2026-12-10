@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Launch4j wrapper for the Windows build. `make windows` fills the @PLACEHOLDERS@
+  in and writes build/launch4j.xml, then runs launch4jc on it.
+
+  The jar is wrapped (not referenced), so the exe is the whole game: one file to
+  copy to a Windows machine that has a Java 17 runtime.
+-->
+<launch4jConfig>
+  <dontWrapJar>false</dontWrapJar>
+  <headerType>gui</headerType>
+  <jar>@JAR@</jar>
+  <outfile>@OUT@</outfile>
+  <errTitle>TerraBlock</errTitle>
+  <cmdLine>-Dterrablock.dataDir=%APPDATA%\TerraBlock</cmdLine>
+  <chdir>.</chdir>
+  <priority>normal</priority>
+  <downloadUrl>https://adoptium.net/temurin/releases/?version=17</downloadUrl>
+  <icon>@ICON@</icon>
+  <jre>
+    <path></path>
+    <bundledJre64Bit>false</bundledJre64Bit>
+    <bundledJreAsFallback>false</bundledJreAsFallback>
+    <minVersion>17</minVersion>
+    <jdkPreference>preferJre</jdkPreference>
+    <runtimeBits>64</runtimeBits>
+    <!-- Raylib keeps one window and a chunk cache; 1 GB is plenty. -->
+    <maxHeapSize>1024</maxHeapSize>
+  </jre>
+  <versionInfo>
+    <fileVersion>@VERSION@.0</fileVersion>
+    <txtFileVersion>@VERSION@</txtFileVersion>
+    <fileDescription>TerraBlock</fileDescription>
+    <copyright>TerraBlock</copyright>
+    <productVersion>@VERSION@.0</productVersion>
+    <txtProductVersion>@VERSION@</txtProductVersion>
+    <productName>TerraBlock</productName>
+    <internalName>TerraBlock</internalName>
+    <originalFilename>TerraBlock.exe</originalFilename>
+  </versionInfo>
+</launch4jConfig>
