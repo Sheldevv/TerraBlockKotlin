@@ -63,8 +63,17 @@ jobs:
       - name: Native image
         shell: bash
         run: |
+          # Windows puts `native-image.cmd` in JAVA_HOME, not on the bash PATH.
+          NI=$(command -v native-image || true)
+          if [ -z "$NI" ]; then
+            for candidate in "$JAVA_HOME/bin/native-image" "$JAVA_HOME/bin/native-image.cmd"; do
+              if [ -e "$candidate" ]; then NI="$candidate"; break; fi
+            done
+          fi
+          if [ -z "$NI" ]; then echo "native-image not found" >&2; exit 1; fi
+          echo "using $NI"
           mkdir -p build/native
-          native-image \
+          "$NI" \
             --no-fallback -O1 \
             -H:ConfigurationFileDirectories=native-image-config,native-image \
             -H:IncludeResources='assets/.*' \
@@ -118,8 +127,16 @@ jobs:
       - name: Native image
         shell: bash
         run: |
+          NI=$(command -v native-image || true)
+          if [ -z "$NI" ]; then
+            for candidate in "$JAVA_HOME/bin/native-image" "$JAVA_HOME/bin/native-image.cmd"; do
+              if [ -e "$candidate" ]; then NI="$candidate"; break; fi
+            done
+          fi
+          if [ -z "$NI" ]; then echo "native-image not found" >&2; exit 1; fi
+          echo "using $NI"
           mkdir -p build/native
-          native-image \
+          "$NI" \
             --no-fallback -O1 \
             -cp "server/build/install/server/lib/*" \
             terrablock.server.Main \
