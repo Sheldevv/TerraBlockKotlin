@@ -63,6 +63,10 @@ jobs:
       - name: Native image
         shell: bash
         run: |
+          # Git Bash on Windows expands the classpath wildcard and rewrites paths
+          # for `.cmd` wrappers; both break the argument list.
+          set -f
+          export MSYS2_ARG_CONV_EXCL='*'
           # Windows puts `native-image.cmd` in JAVA_HOME, not on the bash PATH.
           NI=$(command -v native-image || true)
           if [ -z "$NI" ]; then
@@ -127,6 +131,8 @@ jobs:
       - name: Native image
         shell: bash
         run: |
+          set -f
+          export MSYS2_ARG_CONV_EXCL='*'
           NI=$(command -v native-image || true)
           if [ -z "$NI" ]; then
             for candidate in "$JAVA_HOME/bin/native-image" "$JAVA_HOME/bin/native-image.cmd"; do
