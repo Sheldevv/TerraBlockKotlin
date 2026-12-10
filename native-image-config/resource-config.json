@@ -1,0 +1,9 @@
+{
+  "resources":{
+  "includes":[{
+    "pattern":"\\Qcom/raylib/linux-x86_64/libjniRaylib.so\\E"
+  }, {
+    "pattern":"\\Qorg/bytedeco/javacpp/properties/linux-x86_64.properties\\E"
+  }]},
+  "bundles":[]
+}

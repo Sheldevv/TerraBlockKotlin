@@ -1,0 +1,5 @@
+# Installed SDK and build output: large, and rebuildable.
+sdk/
+tools/
+build/
+debug.keystore

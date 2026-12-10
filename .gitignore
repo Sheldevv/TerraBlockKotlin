@@ -1,0 +1,27 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+out/
+
+# Local run data (config.json in the working directory is a developer override)
+config.json
+
+# Android: the SDK is a download, not source. `bash android/build-apk.sh` refetches it.
+android/sdk/
+android/tools/
+android/debug.keystore
+
+# Release output (`dist/` holds the built jars and the APK; upload them instead)
+dist/
+
+# OS noise
+.DS_Store
+Thumbs.db

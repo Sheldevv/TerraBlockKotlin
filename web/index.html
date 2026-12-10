@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>TerraBlock</title>
+<style>
+  :root { --bg: #0b0e12; --text: #d8e2ee; --muted: #8797a9; --accent: #78e08f; --danger: #e06c75; }
+  html, body {
+    margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+    overscroll-behavior: none; -webkit-user-select: none; user-select: none;
+  }
+  /* Pinning the body to the visual viewport keeps a phone's URL bar from
+     making the page taller than the screen (which cropped the hotbar). */
+  body { position: fixed; inset: 0; width: 100%; }
+  /* tb.js sizes the stage in pixels from the visual viewport; these rules are
+     only the fallback before the script runs. */
+  #stage {
+    position: relative; overflow: hidden;
+    width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9;
+    max-width: 100vw; max-height: 100%;
+  }
+  canvas {
+    display: block; width: 100%; height: 100%; background: #000;
+    image-rendering: pixelated; outline: none; cursor: none;
+    touch-action: none;
+  }
+  #overlay {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px; text-align: center;
+    background: rgba(11, 14, 18, 0.92); transition: opacity 220ms ease;
+  }
+  #overlay.hidden { opacity: 0; pointer-events: none; }
+  #title { margin: 0; font-size: 26px; letter-spacing: 0.18em; color: var(--accent); font-weight: 800; }
+  #status { margin: 0; color: var(--muted); font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; max-width: 46ch; }
+  #status.error { color: var(--danger); }
+
+  /* Touch controls are drawn by the game itself (MobileHud), so the page
+     carries no buttons: everything on the canvas is a real hit target. */
+  body.touch canvas { cursor: none; }
+  #rotate {
+    display: none; position: fixed; top: 6px; left: 50%; transform: translateX(-50%);
+    padding: 4px 10px; border-radius: 8px; background: rgba(11, 14, 18, 0.7);
+    color: var(--muted); font-size: 12px; pointer-events: none; z-index: 6;
+  }
+
+  @media (orientation: portrait) and (pointer: coarse) {
+    body.touch #rotate { display: block; }
+  }
+  #tbkeys {
+    position: fixed; left: -9999px; top: 0; width: 1px; height: 1px;
+    opacity: 0; border: 0; padding: 0;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" tabindex="0"></canvas>
+  <div id="overlay">
+    <h1 id="title">TERRABLOCK</h1>
+    <p id="status">Loading the Kotlin client…</p>
+  </div>
+</div>
+<div id="rotate">Turn the phone sideways for a bigger view</div>
+<input id="tbkeys" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-hidden="true" tabindex="-1">
+
+<script src="tb.js"></script>
+<script>
+  // Not named `status`: window.status is a built-in string property, and a
+  // top-level `var status` would silently become that string instead of the element.
+  var overlay = document.getElementById("overlay");
+  var statusLine = document.getElementById("status");
+
+  window.tbBoot = function (message) {
+    statusLine.className = "";
+    statusLine.textContent = message;
+    overlay.classList.add("hidden");
+    document.getElementById("game").focus();
+  };
+
+  window.tbFail = function (message) {
+    statusLine.className = "error";
+    statusLine.textContent = message;
+    overlay.classList.remove("hidden");
+  };
+</script>
+<script src="terrablock-web.js"></script>
+<script>
+  (function () {
+    if (typeof window.main !== "function") {
+      window.tbFail("The Kotlin bundle did not load (terrablock-web.js). Run web/build.sh.");
+      return;
+    }
+    TB.preload()
+      .then(function () { return TB.fsLoad(); })
+      .then(function () {
+        window.main([]);
+      })
+      .catch(function (error) {
+        window.tbFail("Could not start: " + (error && error.message ? error.message : error));
+      });
+  })();
+</script>
+</body>
+</html>

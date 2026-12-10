@@ -1,0 +1,37 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # Compiles every module and runs the logic test suite.
+      - run: ./gradlew build --no-daemon
+
+      - name: Single-file jars
+        run: ./gradlew :client:fatJar :server:fatJar --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jars
+          path: |
+            client/build/libs/*.jar
+            server/build/libs/*.jar
+          if-no-files-found: error

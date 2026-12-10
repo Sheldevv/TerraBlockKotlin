@@ -1,0 +1,92 @@
+{
+  "name": "Amber Workshop",
+  "version": "1.0.0",
+  "description": "Example mod. Adds an amber gem, three amber blocks and an axe, all craftable from vanilla content.",
+  "lang": {
+    "AmberGem": "Amber Gem",
+    "AmberBrick": "Amber Brick",
+    "AmberGlass": "Amber Glass",
+    "AmberLamp": "Amber Lamp",
+    "AmberAxe": "Amber Axe"
+  },
+  "blocks": {
+    "AmberBrick": {
+      "color": [0.80, 0.50, 0.13],
+      "hard": 1.6,
+      "tool": "pickaxe",
+      "drop": "AmberBrick",
+      "solid": true,
+      "cat": "blocks"
+    },
+    "AmberGlass": {
+      "color": [1.0, 0.82, 0.47, 0.55],
+      "hard": 0.6,
+      "tool": "pickaxe",
+      "drop": "AmberGlass",
+      "solid": true,
+      "alpha": 0.55,
+      "cat": "blocks"
+    },
+    "AmberLamp": {
+      "color": [1.0, 0.76, 0.32],
+      "hard": 0.8,
+      "tool": "pickaxe",
+      "drop": "AmberLamp",
+      "solid": true,
+      "light": true,
+      "cat": "blocks"
+    }
+  },
+  "items": {
+    "AmberGem": {
+      "name": "Amber Gem",
+      "color": [0.94, 0.63, 0.16]
+    }
+  },
+  "tools": {
+    "AmberAxe": {
+      "name": "Amber Axe",
+      "power": 1.7,
+      "speed": 1.5,
+      "type": "axe",
+      "dmg": 7,
+      "color": [0.94, 0.63, 0.16]
+    }
+  },
+  "recipes": [
+    {
+      "cat": "blocks",
+      "station": "workbench",
+      "name": "Amber Brick",
+      "ingredients": [["AmberGem", 1], ["Stone", 1]],
+      "result": ["AmberBrick", 4]
+    },
+    {
+      "cat": "blocks",
+      "station": "workbench",
+      "name": "Amber Glass",
+      "ingredients": [["AmberGem", 1], ["Sand", 2]],
+      "result": ["AmberGlass", 3]
+    },
+    {
+      "cat": "blocks",
+      "station": "workbench",
+      "name": "Amber Lamp",
+      "ingredients": [["AmberGem", 2], ["Torch", 1]],
+      "result": ["AmberLamp", 1]
+    },
+    {
+      "cat": "tools",
+      "station": "workbench",
+      "name": "Amber Axe",
+      "ingredients": [["AmberGem", 3], ["Planks", 2]],
+      "result": ["AmberAxe", 1]
+    }
+  ],
+  "smelt": [
+    { "in": "Crystal", "out": "AmberGem", "outN": 1, "fuel": 2 }
+  ],
+  "tags": {
+    "AmberGem": ["gem"]
+  }
+}

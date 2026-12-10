@@ -1,0 +1,240 @@
+[
+{
+  "name":"com.raylib.Raylib"
+},
+{
+  "name":"com.raylib.Raylib$AudioCallback"
+},
+{
+  "name":"com.raylib.Raylib$AudioStream"
+},
+{
+  "name":"com.raylib.Raylib$AutomationEvent"
+},
+{
+  "name":"com.raylib.Raylib$AutomationEventList"
+},
+{
+  "name":"com.raylib.Raylib$BoneInfo"
+},
+{
+  "name":"com.raylib.Raylib$BoundingBox"
+},
+{
+  "name":"com.raylib.Raylib$Camera2D"
+},
+{
+  "name":"com.raylib.Raylib$Camera3D"
+},
+{
+  "name":"com.raylib.Raylib$Color"
+},
+{
+  "name":"com.raylib.Raylib$FilePathList"
+},
+{
+  "name":"com.raylib.Raylib$Font"
+},
+{
+  "name":"com.raylib.Raylib$GlyphInfo"
+},
+{
+  "name":"com.raylib.Raylib$GuiStyleProp"
+},
+{
+  "name":"com.raylib.Raylib$Image"
+},
+{
+  "name":"com.raylib.Raylib$LoadFileDataCallback"
+},
+{
+  "name":"com.raylib.Raylib$LoadFileTextCallback"
+},
+{
+  "name":"com.raylib.Raylib$Material"
+},
+{
+  "name":"com.raylib.Raylib$MaterialMap"
+},
+{
+  "name":"com.raylib.Raylib$Matrix"
+},
+{
+  "name":"com.raylib.Raylib$Matrix2x2"
+},
+{
+  "name":"com.raylib.Raylib$Mesh"
+},
+{
+  "name":"com.raylib.Raylib$Model"
+},
+{
+  "name":"com.raylib.Raylib$ModelAnimation"
+},
+{
+  "name":"com.raylib.Raylib$ModelSkeleton"
+},
+{
+  "name":"com.raylib.Raylib$Music"
+},
+{
+  "name":"com.raylib.Raylib$NPatchInfo"
+},
+{
+  "name":"com.raylib.Raylib$PhysicsBody"
+},
+{
+  "name":"com.raylib.Raylib$PhysicsManifoldData"
+},
+{
+  "name":"com.raylib.Raylib$PhysicsShape"
+},
+{
+  "name":"com.raylib.Raylib$PhysicsVertexData"
+},
+{
+  "name":"com.raylib.Raylib$Ray"
+},
+{
+  "name":"com.raylib.Raylib$RayCollision"
+},
+{
+  "name":"com.raylib.Raylib$Rectangle"
+},
+{
+  "name":"com.raylib.Raylib$RenderTexture"
+},
+{
+  "name":"com.raylib.Raylib$SaveFileDataCallback"
+},
+{
+  "name":"com.raylib.Raylib$SaveFileTextCallback"
+},
+{
+  "name":"com.raylib.Raylib$Shader"
+},
+{
+  "name":"com.raylib.Raylib$Sound"
+},
+{
+  "name":"com.raylib.Raylib$Texture"
+},
+{
+  "name":"com.raylib.Raylib$TraceLogCallback"
+},
+{
+  "name":"com.raylib.Raylib$Transform"
+},
+{
+  "name":"com.raylib.Raylib$Vector2"
+},
+{
+  "name":"com.raylib.Raylib$Vector3"
+},
+{
+  "name":"com.raylib.Raylib$Vector4"
+},
+{
+  "name":"com.raylib.Raylib$VrDeviceInfo"
+},
+{
+  "name":"com.raylib.Raylib$VrStereoConfig"
+},
+{
+  "name":"com.raylib.Raylib$Wave"
+},
+{
+  "name":"com.raylib.Raylib$float16"
+},
+{
+  "name":"com.raylib.Raylib$float3"
+},
+{
+  "name":"com.raylib.Raylib$rAudioBuffer"
+},
+{
+  "name":"com.raylib.Raylib$rAudioProcessor"
+},
+{
+  "name":"com.raylib.Raylib$rlDrawCall"
+},
+{
+  "name":"com.raylib.Raylib$rlRenderBatch"
+},
+{
+  "name":"com.raylib.Raylib$rlVertexBuffer"
+},
+{
+  "name":"java.lang.NullPointerException"
+},
+{
+  "name":"java.lang.Object"
+},
+{
+  "name":"java.lang.RuntimeException"
+},
+{
+  "name":"java.lang.String"
+},
+{
+  "name":"java.lang.UnsatisfiedLinkError"
+},
+{
+  "name":"java.nio.Buffer"
+},
+{
+  "name":"java.nio.charset.Charset"
+},
+{
+  "name":"org.bytedeco.javacpp.BoolPointer"
+},
+{
+  "name":"org.bytedeco.javacpp.BooleanPointer"
+},
+{
+  "name":"org.bytedeco.javacpp.BytePointer"
+},
+{
+  "name":"org.bytedeco.javacpp.CLongPointer"
+},
+{
+  "name":"org.bytedeco.javacpp.CharPointer"
+},
+{
+  "name":"org.bytedeco.javacpp.DoublePointer"
+},
+{
+  "name":"org.bytedeco.javacpp.FloatPointer"
+},
+{
+  "name":"org.bytedeco.javacpp.IntPointer"
+},
+{
+  "name":"org.bytedeco.javacpp.Loader"
+},
+{
+  "name":"org.bytedeco.javacpp.Loader$Helper"
+},
+{
+  "name":"org.bytedeco.javacpp.LongPointer"
+},
+{
+  "name":"org.bytedeco.javacpp.Pointer"
+},
+{
+  "name":"org.bytedeco.javacpp.Pointer$NativeDeallocator"
+},
+{
+  "name":"org.bytedeco.javacpp.PointerPointer"
+},
+{
+  "name":"org.bytedeco.javacpp.ShortPointer"
+},
+{
+  "name":"org.bytedeco.javacpp.SizeTPointer"
+},
+{
+  "name":"org.bytedeco.javacpp.presets.javacpp",
+  "methods":[{"name":"<init>","parameterTypes":[] }]
+}
+]
