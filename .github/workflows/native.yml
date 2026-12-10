@@ -61,23 +61,11 @@ jobs:
         run: ./gradlew :client:installDist --no-daemon
 
       - name: Native image
+        if: runner.os != 'Windows'
         shell: bash
         run: |
-          # Git Bash on Windows expands the classpath wildcard and rewrites paths
-          # for `.cmd` wrappers; both break the argument list.
-          set -f
-          export MSYS2_ARG_CONV_EXCL='*'
-          # Windows puts `native-image.cmd` in JAVA_HOME, not on the bash PATH.
-          NI=$(command -v native-image || true)
-          if [ -z "$NI" ]; then
-            for candidate in "$JAVA_HOME/bin/native-image" "$JAVA_HOME/bin/native-image.cmd"; do
-              if [ -e "$candidate" ]; then NI="$candidate"; break; fi
-            done
-          fi
-          if [ -z "$NI" ]; then echo "native-image not found" >&2; exit 1; fi
-          echo "using $NI"
           mkdir -p build/native
-          "$NI" \
+          native-image \
             --no-fallback -O1 \
             -H:ConfigurationFileDirectories=native-image-config,native-image \
             -H:IncludeResources='assets/.*' \
@@ -85,6 +73,20 @@ jobs:
             terrablock.client.MainKt \
             "build/native/${{ matrix.artifact }}"
           ls -lh build/native
+
+      # Git Bash rewrites the classpath for `.cmd` wrappers, so Windows runs the
+      # same command from PowerShell and lets Windows handle the paths.
+      - name: Native image (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force build/native | Out-Null
+          & "$env:JAVA_HOME\bin\native-image.cmd" --no-fallback -O1 `
+            -H:ConfigurationFileDirectories=native-image-config,native-image `
+            -H:IncludeResources=assets/.* `
+            -cp "client/build/install/client/lib/*" `
+            terrablock.client.MainKt "build/native/${{ matrix.artifact }}"
+          Get-ChildItem build/native
 
       - uses: actions/upload-artifact@v4
         with:
@@ -129,25 +131,26 @@ jobs:
         run: ./gradlew :server:installDist --no-daemon
 
       - name: Native image
+        if: runner.os != 'Windows'
         shell: bash
         run: |
-          set -f
-          export MSYS2_ARG_CONV_EXCL='*'
-          NI=$(command -v native-image || true)
-          if [ -z "$NI" ]; then
-            for candidate in "$JAVA_HOME/bin/native-image" "$JAVA_HOME/bin/native-image.cmd"; do
-              if [ -e "$candidate" ]; then NI="$candidate"; break; fi
-            done
-          fi
-          if [ -z "$NI" ]; then echo "native-image not found" >&2; exit 1; fi
-          echo "using $NI"
           mkdir -p build/native
-          "$NI" \
+          native-image \
             --no-fallback -O1 \
             -cp "server/build/install/server/lib/*" \
             terrablock.server.Main \
             "build/native/${{ matrix.artifact }}"
           ls -lh build/native
+
+      - name: Native image (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force build/native | Out-Null
+          & "$env:JAVA_HOME\bin\native-image.cmd" --no-fallback -O1 `
+            -cp "server/build/install/server/lib/*" `
+            terrablock.server.Main "build/native/${{ matrix.artifact }}"
+          Get-ChildItem build/native
 
       - uses: actions/upload-artifact@v4
         with:
