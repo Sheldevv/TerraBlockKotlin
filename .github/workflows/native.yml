@@ -9,6 +9,10 @@ name: Native builds
 # `make agent-config` on Linux; they are committed so this build is reproducible
 # without a display. jaylib 6.2.0-0 ships a raylib per platform, so the same code
 # links on all four targets.
+#
+# Windows needs the MSVC environment (`msvc-dev-cmd`) because Native Image links
+# with the system C compiler. macOS needs the Xcode command line tools, which the
+# runners already have.
 
 on:
   push:
@@ -41,7 +45,7 @@ jobs:
             artifact: TerraBlock-macos-arm64
             best_effort: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: graalvm/setup-graalvm@v1
         with:
@@ -49,6 +53,9 @@ jobs:
           distribution: graalvm
           github-token: ${{ secrets.GITHUB_TOKEN }}
           cache: gradle
+
+      - if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
 
       - name: Client distribution
         run: ./gradlew :client:installDist --no-daemon
@@ -72,11 +79,14 @@ jobs:
           path: build/native/${{ matrix.artifact }}
           if-no-files-found: error
 
+      # `gh release upload` leaves the release flags alone; softprops would
+      # rewrite the pre-release mark on every upload.
       - name: Attach to the release
         if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: build/native/${{ matrix.artifact }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "$GITHUB_REF_NAME" "build/native/${{ matrix.artifact }}" --clobber
 
   server:
     name: server ${{ matrix.artifact }}
@@ -90,7 +100,7 @@ jobs:
           - os: windows-latest
             artifact: TerraBlock-server-windows-x64.exe
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: graalvm/setup-graalvm@v1
         with:
@@ -98,6 +108,9 @@ jobs:
           distribution: graalvm
           github-token: ${{ secrets.GITHUB_TOKEN }}
           cache: gradle
+
+      - if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
 
       - name: Server distribution
         run: ./gradlew :server:installDist --no-daemon
@@ -121,6 +134,7 @@ jobs:
 
       - name: Attach to the release
         if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: build/native/${{ matrix.artifact }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "$GITHUB_REF_NAME" "build/native/${{ matrix.artifact }}" --clobber
