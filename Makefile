@@ -89,20 +89,23 @@ jar:
 # Windows executable: the client jar is wrapped, so the exe carries the whole game
 # and only needs a Java 17 runtime on the machine.
 windows: jar
-	@command -v $(LAUNCH4J) >/dev/null || { echo "Launch4j is required ($(LAUNCH4J) not on PATH)."; exit 1; }
 	@test -f packaging/TerraBlock.ico || { echo "packaging/TerraBlock.ico is missing."; exit 1; }
 	@mkdir -p dist build
 	@sed -e 's|@JAR@|$(CURDIR)/client/build/libs/$(APP)-client-$(VERSION).jar|g' \
 	     -e 's|@OUT@|$(CURDIR)/$(WINDOWS_EXE)|g' \
 	     -e 's|@ICON@|$(CURDIR)/packaging/TerraBlock.ico|g' \
 	     -e 's|@VERSION@|$(VERSION)|g' $(LAUNCH4J_TPL) > $(WINDOWS_CFG)
-	@set -e; L4J=$$(command -v $(LAUNCH4J)); \
-	if head -c 2 "$$L4J" 2>/dev/null | grep -q '#!'; then \
-	  REAL=$$(readlink -f "$$L4J"); JAR=$$(dirname "$$REAL")/launch4j.jar; \
-	  test -f "$$JAR" || { echo "launch4j.jar not found next to $$REAL"; exit 1; }; \
+	@set -e; L4J=$$(command -v $(LAUNCH4J) || true); \
+	if [ -n "$$L4J" ]; then REAL=$$(readlink -f "$$L4J" 2>/dev/null || echo "$$L4J"); else REAL=; fi; \
+	JAR=$$(dirname "$${REAL:-/nonexistent}")/launch4j.jar; \
+	if [ -f "$$JAR" ]; then \
+	  echo "launch4j: java -jar $$JAR"; \
 	  java -Djava.awt.headless=true -jar "$$JAR" $(WINDOWS_CFG); \
-	else \
+	elif [ -n "$$L4J" ]; then \
+	  echo "launch4j: $$L4J"; \
 	  "$$L4J" $(WINDOWS_CFG); \
+	else \
+	  echo "Launch4j is required ($(LAUNCH4J) not on PATH)."; exit 1; \
 	fi
 	@echo "built $(WINDOWS_EXE)"
 
